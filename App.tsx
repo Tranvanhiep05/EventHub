@@ -5,7 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Root, Tabs } from './src/navigation';
 import { Notifications, Profile, Saved } from './src/screens/Account';
 import { Auth } from './src/screens/Auth';
@@ -37,12 +37,13 @@ const theme = {
 };
 
 function Main() {
+  const { bottom } = useSafeAreaInsets();
   return (
     <Tab.Navigator screenOptions={({ route }) => ({
       headerShown: false,
       tabBarActiveTintColor: color.primary,
       tabBarInactiveTintColor: color.faint,
-      tabBarStyle: s.tabBar,
+      tabBarStyle: [s.tabBar, { height: 58 + bottom, paddingBottom: 6 + bottom }],
       tabBarLabelStyle: s.tabLabel,
       tabBarIcon: ({ color: ink, focused }) => (
         <View style={[s.tabIcon, focused && s.tabFocused]}><Glyph name={icons[route.name]} size={20} ink={ink} /></View>

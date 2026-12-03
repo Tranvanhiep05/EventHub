@@ -33,7 +33,7 @@ export function Explore({ navigation }: BottomTabScreenProps<Tabs, 'Explore'>) {
                 <Glyph name="search" ink={color.paper} />
                 <Text style={s.searchText}>Tìm sự kiện...</Text>
               </Pressable>
-              <IconButton name="sliders" label="Tìm và lọc sự kiện" onPress={() => search()} light />
+              <IconButton name="sliders" label="Tìm và lọc sự kiện" onPress={() => search(undefined, true)} light />
             </View>
           </LinearGradient>
           <View style={s.heroPills}><CategoryPills vivid onChange={search} /></View>
