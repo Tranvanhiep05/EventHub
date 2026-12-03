@@ -15,7 +15,7 @@ Mở Expo Go và quét QR trên Android. Trên iOS, quét bằng Camera và đă
 
 Xem trên trình duyệt bằng `npm run web`. Bản đồ trong Expo Go dùng Google Maps trên Android và Apple Maps trên iOS. Bản web dùng Google Maps. Nút chỉ đường mở Google Maps với tọa độ minh họa. [Tài liệu Expo về bản đồ](https://docs.expo.dev/versions/v58.0.0/sdk/map-view/)
 
-## 13 màn hình
+## 14 màn hình
 
 1. Giới thiệu với ba bước
 2. Đăng nhập
@@ -30,6 +30,7 @@ Xem trên trình duyệt bằng `npm run web`. Bản đồ trong Expo Go dùng G
 11. Sự kiện đã lưu
 12. Thông báo
 13. Hồ sơ
+14. Tạo sự kiện
 
 ## Luồng demo
 
@@ -37,6 +38,8 @@ Xem trên trình duyệt bằng `npm run web`. Bản đồ trong Expo Go dùng G
 2. Tìm và lưu một sự kiện, mở chi tiết rồi bấm **Đặt vé**.
 3. Chọn số lượng, xác nhận và xem mã QR. Mở **Vé của tôi** để xem lại vé.
 4. Chọn tab **Bản đồ** để đổi ghim, lọc theo loại sự kiện và mở chỉ đường.
+5. Chọn nút **+** ở giữa thanh dưới để tạo sự kiện với ảnh theo thể loại và một địa điểm demo. Sự kiện được lưu trên thiết bị và xuất hiện trong Khám phá, Tìm kiếm và Bản đồ.
+6. Vào **Hồ sơ → Sự kiện đã lưu** để mở lại các sự kiện đã đánh dấu.
 
 Hồ sơ demo, vé, sự kiện đã lưu và trạng thái thông báo nằm trên thiết bị. Mật khẩu không được lưu. Sự kiện, đặt vé và mã QR đều là dữ liệu minh họa. Ứng dụng không thu tiền.
 

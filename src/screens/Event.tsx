@@ -2,7 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Image, Platform, Share, StyleSheet, Text, View } from 'react-native';
-import { eventDate, events, formatPrice } from '../events';
+import { eventDate, formatPrice } from '../events';
 import { directions } from '../locations';
 import type { Root } from '../navigation';
 import { useEventHub } from '../store';
@@ -10,9 +10,9 @@ import { color, shadow } from '../theme';
 import { Button, Content, DetailLine, Empty, Glyph, IconButton, LinkButton, Screen, ui } from '../ui';
 
 export function EventScreen({ navigation, route }: NativeStackScreenProps<Root, 'Event'>) {
-  const { saved, toggleSaved } = useEventHub();
+  const { catalog, saved, toggleSaved } = useEventHub();
   const [message, setMessage] = useState('');
-  const event = events.find((item) => item.id === route.params.id);
+  const event = catalog.find((item) => item.id === route.params.id);
   if (!event) return <Screen><Content><Empty icon="calendar" title="Sự kiện không có sẵn" message="Bạn có thể tìm các sự kiện khác." action="Quay lại" onPress={navigation.goBack} /></Content></Screen>;
 
   const isSaved = saved.includes(event.id);
@@ -58,11 +58,13 @@ export function EventScreen({ navigation, route }: NativeStackScreenProps<Root, 
           <DetailLine icon="calendar" title={eventDate(event)} detail={event.weekday + ' · ' + event.time} />
           <View style={ui.between}>
             <View style={{ flex: 1 }}><DetailLine icon="map-pin" title={event.venue} detail={event.area + ' · TP. Hồ Chí Minh'} /></View>
-            <IconButton name="navigation" label="Chỉ đường tới sự kiện" onPress={() => { void directions(event.id).catch(() => setMessage('Không mở được Google Maps.')); }} />
+            <IconButton name="navigation" label="Chỉ đường tới sự kiện" onPress={() => { void directions(event).catch(() => setMessage('Không mở được Google Maps.')); }} />
           </View>
           <DetailLine icon="users" title={event.host} detail="Đơn vị tổ chức" />
-          <Text accessibilityRole="header" style={ui.heading}>Giới thiệu sự kiện</Text>
-          <Text style={ui.body}>{event.about}</Text>
+          {!!event.about && <>
+            <Text accessibilityRole="header" style={ui.heading}>Giới thiệu sự kiện</Text>
+            <Text style={ui.body}>{event.about}</Text>
+          </>}
           <LinkButton title="Xem các ghim trên bản đồ" onPress={() => navigation.popTo('Main', { screen: 'Map' })} />
           {!!message && <Text accessibilityLiveRegion="polite" style={ui.body}>{message}</Text>}
         </View>

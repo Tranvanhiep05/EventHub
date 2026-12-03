@@ -16,9 +16,11 @@ export type Event = {
   category: Category;
   day: number;
   month: number;
+  year?: number;
   weekday: string;
   time: string;
   venue: string;
+  locationId?: string;
   area: string;
   host: string;
   price: number;
@@ -72,10 +74,17 @@ export const events: Event[] = [
   },
 ];
 
+export type LocalEvent = Omit<Event, 'image'>;
+
+export function withEventCover(event: LocalEvent): Event {
+  const cover = events.find((item) => item.category === event.category) ?? events[0];
+  return { ...event, image: cover.image };
+}
+
 export const formatPrice = (price: number) =>
   price === 0 ? 'Miễn phí' : price.toLocaleString('vi-VN') + ' đ';
 
-export const eventDate = (event: Event) => event.day + ' tháng ' + event.month + ', 2027';
+export const eventDate = (event: Event) => event.day + ' tháng ' + event.month + ', ' + (event.year ?? 2027);
 
 export const normalizeSearch = (text: string) =>
   text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');

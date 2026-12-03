@@ -4,17 +4,17 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRef, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
-import { type Event, eventDate, events, formatPrice } from '../events';
+import { eventDate, formatPrice } from '../events';
 import type { Root, Tabs } from '../navigation';
 import { useEventHub } from '../store';
 import { color, shadow } from '../theme';
 import { Button, Content, DetailLine, Empty, Glyph, Header, IconButton, Screen, ui } from '../ui';
 
 export function Checkout({ navigation, route }: NativeStackScreenProps<Root, 'Checkout'>) {
-  const { book } = useEventHub();
+  const { book, catalog } = useEventHub();
   const [count, setCount] = useState(1);
   const committed = useRef(false);
-  const event = events.find((item) => item.id === route.params.id);
+  const event = catalog.find((item) => item.id === route.params.id);
   if (!event) return <MissingTicket back={navigation.goBack} />;
   const confirm = () => {
     if (committed.current) return;
@@ -63,7 +63,7 @@ function Counter({ symbol, label, onPress, disabled }: { symbol: 'minus' | 'plus
 }
 
 export function Tickets({ navigation }: BottomTabScreenProps<Tabs, 'Tickets'>) {
-  const { bookings } = useEventHub();
+  const { bookings, catalog } = useEventHub();
   return (
     <Screen tab>
       <Header title="Vé của tôi" />
@@ -72,7 +72,7 @@ export function Tickets({ navigation }: BottomTabScreenProps<Tabs, 'Tickets'>) {
           <Empty icon="calendar" title="Bạn chưa có vé" message="Vé xuất hiện ở đây sau khi bạn đặt một sự kiện."
             action="Khám phá sự kiện" onPress={() => navigation.navigate('Explore')} />
         ) : bookings.map((booking) => {
-          const event = events.find((item) => item.id === booking.eventId);
+          const event = catalog.find((item) => item.id === booking.eventId);
           if (!event) return null;
           return (
             <Pressable accessibilityRole="button" accessibilityLabel={'Xem vé ' + event.name} key={booking.id}
@@ -94,9 +94,9 @@ export function Tickets({ navigation }: BottomTabScreenProps<Tabs, 'Tickets'>) {
 }
 
 export function Ticket({ navigation, route }: NativeStackScreenProps<Root, 'Ticket'>) {
-  const { bookings } = useEventHub();
+  const { bookings, catalog } = useEventHub();
   const booking = bookings.find((item) => item.id === route.params.id);
-  const event = events.find((item) => item.id === booking?.eventId);
+  const event = catalog.find((item) => item.id === booking?.eventId);
 
   if (!booking || !event) return <MissingTicket back={navigation.goBack} />;
 

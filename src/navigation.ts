@@ -5,7 +5,6 @@ export type Tabs = {
   Explore: undefined;
   Tickets: undefined;
   Map: undefined;
-  Saved: undefined;
   Profile: undefined;
 };
 
@@ -19,4 +18,6 @@ export type Root = {
   Checkout: { id: string };
   Ticket: { id: string; fresh?: boolean };
   Notifications: undefined;
+  Saved: undefined;
+  CreateEvent: undefined;
 };

@@ -2,17 +2,19 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { EventMap } from '../EventMap';
-import { type Category, events } from '../events';
+import { type Category } from '../events';
+import { useEventHub } from '../store';
 import { directions } from '../locations';
 import type { Tabs } from '../navigation';
 import { color, shadow } from '../theme';
 import { CategoryPills, EventRow, Header, IconButton, LinkButton, Screen, ui } from '../ui';
 
 export function MapScreen({ navigation }: BottomTabScreenProps<Tabs, 'Map'>) {
+  const { catalog } = useEventHub();
   const [category, setCategory] = useState<Category>();
-  const [selected, setSelected] = useState(events[0]);
+  const [selected, setSelected] = useState(catalog[0]);
   const [error, setError] = useState('');
-  const items = category ? events.filter((event) => event.category === category) : events;
+  const items = category ? catalog.filter((event) => event.category === category) : catalog;
   const index = items.findIndex((event) => event.id === selected.id);
   const current = index < 0 ? 0 : index;
   const event = items[current];
@@ -35,7 +37,7 @@ export function MapScreen({ navigation }: BottomTabScreenProps<Tabs, 'Map'>) {
           </View>
         </View>
         <EventRow event={event} onPress={() => navigation.getParent()?.navigate('Event', { id: event.id })} />
-        <LinkButton title="Mở chỉ đường Google Maps" onPress={() => { void directions(event.id).catch(() => setError('Không mở được Google Maps.')); }} />
+        <LinkButton title="Mở chỉ đường Google Maps" onPress={() => { void directions(event).catch(() => setError('Không mở được Google Maps.')); }} />
         {!!error && <Text style={ui.body}>{error}</Text>}
       </View>
     </Screen>

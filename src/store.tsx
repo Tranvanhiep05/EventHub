@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
+
+import { type Event, type LocalEvent, events, withEventCover } from './events';
 
 export type Profile = { name: string; email: string };
 export type Booking = { id: string; eventId: string; count: number; created: number };
@@ -10,14 +12,17 @@ type Data = {
   saved: string[];
   bookings: Booking[];
   readIds: string[];
+  localEvents: LocalEvent[];
 };
 
-const initial: Data = { onboardingDone: false, profile: null, saved: [], bookings: [], readIds: [] };
+const initial: Data = { onboardingDone: false, profile: null, saved: [], bookings: [], readIds: [], localEvents: [] };
 const storageKey = 'eventhub.demo.v1';
 const notificationIds = ['welcome', 'weekend'];
 
 type Store = Data & {
   ready: boolean;
+  catalog: Event[];
+  createEvent: (event: Omit<LocalEvent, 'id' | 'going'>) => string;
   continueAs: (profile: Profile | null) => void;
   signOut: () => void;
   toggleSaved: (id: string) => void;
@@ -33,6 +38,7 @@ export function EventHubProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState(initial);
   const [ready, setReady] = useState(false);
   const writes = useRef(Promise.resolve());
+  const catalog = useMemo(() => [...data.localEvents.map(withEventCover), ...events], [data.localEvents]);
 
   useEffect(() => {
     let active = true;
@@ -61,7 +67,12 @@ export function EventHubProvider({ children }: { children: ReactNode }) {
 
   return (
     <Context.Provider value={{
-      ...data, ready, book,
+      ...data, ready, book, catalog,
+      createEvent: (event) => {
+        const id = 'local-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+        setData((prev) => ({ ...prev, localEvents: [{ ...event, id, going: 0 }, ...prev.localEvents] }));
+        return id;
+      },
       continueAs: (profile) => setData((prev) => ({ ...prev, profile, onboardingDone: true })),
       signOut: () => setData((prev) => ({ ...prev, profile: null, onboardingDone: false })),
       toggleSaved: (id) => setData((prev) => ({

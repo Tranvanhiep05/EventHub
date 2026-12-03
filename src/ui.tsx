@@ -94,15 +94,16 @@ export function Field({ icon, end, ...props }: TextInputProps & { icon: Icon; en
   );
 }
 
-export function CategoryPills({ value, onChange, vivid = false }: {
-  value?: Category; onChange: (category?: Category) => void; vivid?: boolean;
+export function CategoryPills({ value, onChange, vivid = false, showAll = true }: {
+  value?: Category; onChange: (category?: Category) => void; vivid?: boolean; showAll?: boolean;
 }) {
+  const items = vivid ? [categories[1], categories[0], ...categories.slice(2)] : categories;
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled"
       style={s.pillScroll} contentContainerStyle={s.pills}>
-      <Pill label="Tất cả" icon="grid" selected={!value} fill={color.primary} tint={color.tint} ink={color.purple}
-        onPress={() => onChange(undefined)} />
-      {categories.map((item) => (
+      {showAll && <Pill label="Tất cả" icon="grid" selected={!value} fill={color.primary} tint={color.tint} ink={color.purple}
+        onPress={() => onChange(undefined)} />}
+      {items.map((item) => (
         <Pill key={item.name} label={item.name} icon={item.icon}
           selected={value === item.name} fill={item.color} tint={item.tint} ink={item.ink}
           vivid={vivid} onPress={() => onChange(item.name)} />
@@ -118,9 +119,9 @@ function Pill({ label, icon, selected, fill, tint, ink, vivid, onPress }: {
   const textColor = selected ? color.paper : filled ? '#171531' : ink;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected }} onPress={onPress}
-      style={({ pressed }) => [s.pill, { backgroundColor: selected ? color.purple : filled ? fill : tint }, pressed && s.pressed]}>
+      style={({ pressed }) => [s.pill, vivid && s.pillVivid, { backgroundColor: selected ? color.purple : filled ? fill : tint }, pressed && s.pressed]}>
       <Glyph name={icon} size={14} ink={textColor} />
-      <Text style={{ color: textColor, fontWeight: '700', fontSize: 12 }}>{label}</Text>
+      <Text style={{ color: textColor, fontWeight: '700', fontSize: vivid ? 13 : 12 }}>{label}</Text>
     </Pressable>
   );
 }
@@ -153,7 +154,14 @@ export function EventTile({ event, onPress }: { event: Event; onPress: () => voi
           </View>
         </View>
         <Text numberOfLines={1} style={s.tileName}>{event.name}</Text>
-        <Text style={s.going}>+{event.going} người tham gia</Text>
+        <View style={s.attendance}>
+          <View style={s.attendeeIcons} accessible={false}>
+            <View style={[s.attendeeDot, s.attendeePeach]}><Glyph name="user" size={10} ink="#943B24" /></View>
+            <View style={[s.attendeeDot, s.attendeeOverlap, s.attendeeLilac]}><Glyph name="user" size={10} ink={color.purple} /></View>
+            <View style={[s.attendeeDot, s.attendeeOverlap, s.attendeeMint]}><Glyph name="user" size={10} ink={color.green} /></View>
+          </View>
+          <Text style={s.going}>{event.going > 0 ? '+' + event.going + ' người tham gia' : 'Mới tạo'}</Text>
+        </View>
         <View style={s.metaRow}><Glyph name="map-pin" size={13} ink={color.faint} /><Text numberOfLines={1} style={[s.meta, { flex: 1 }]}>{event.venue}</Text></View>
       </Pressable>
       <IconButton name="bookmark" label={isSaved ? 'Bỏ lưu ' + event.name : 'Lưu ' + event.name} onPress={() => toggleSaved(event.id)}
@@ -229,17 +237,25 @@ const s = StyleSheet.create({
   pillScroll: { flexGrow: 0, flexShrink: 0 },
   pills: { gap: 8, paddingHorizontal: 22, paddingVertical: 2 },
   pill: { minHeight: 36, borderRadius: 20, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  pillVivid: { minHeight: 40, paddingHorizontal: 14, ...shadow },
   empty: { flex: 1, justifyContent: 'center', gap: 12, paddingVertical: 28 },
   emptyDisc: { alignSelf: 'center', width: 96, height: 96, borderRadius: 48, backgroundColor: color.tint, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   emptyTitle: { color: color.ink, fontSize: 22, fontWeight: '800', textAlign: 'center' },
   emptyMessage: { fontSize: 14, color: color.muted, lineHeight: 22, textAlign: 'center', marginBottom: 9 },
   tile: { width: 244, borderRadius: 18, backgroundColor: color.paper, ...shadow },
   tilePress: { padding: 9, gap: 8 },
-  tileImage: { width: '100%', height: 127, borderRadius: 12, backgroundColor: color.tint },
+  tileImage: { width: '100%', height: 140, borderRadius: 12, backgroundColor: color.tint },
   dateTag: { position: 'absolute', top: 8, left: 8, borderRadius: 9, minWidth: 43, minHeight: 44, paddingHorizontal: 4, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.95)' },
   dateDay: { color: '#C14749', fontWeight: '900', fontSize: 16 },
   dateMonth: { color: '#C14749', fontWeight: '800', fontSize: 9 },
   tileName: { color: color.ink, fontSize: 17, fontWeight: '800', paddingHorizontal: 2 },
+  attendance: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 2 },
+  attendeeIcons: { flexDirection: 'row', alignItems: 'center' },
+  attendeeDot: { width: 21, height: 21, borderRadius: 11, borderWidth: 2, borderColor: color.paper, alignItems: 'center', justifyContent: 'center' },
+  attendeeOverlap: { marginLeft: -5 },
+  attendeePeach: { backgroundColor: '#FFDBC8' },
+  attendeeLilac: { backgroundColor: color.tint },
+  attendeeMint: { backgroundColor: color.mint },
   going: { color: color.purple, fontSize: 12, fontWeight: '700', paddingHorizontal: 2 },
   tileSave: { position: 'absolute', top: 16, right: 16, width: 37, height: 37, borderRadius: 11, backgroundColor: color.paper },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 2, marginBottom: 3 },

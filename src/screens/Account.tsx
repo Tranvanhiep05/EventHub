@@ -2,23 +2,22 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { events } from '../events';
 import type { Root, Tabs } from '../navigation';
 import { useEventHub } from '../store';
 import { color } from '../theme';
 import { Button, Content, Empty, EventRow, Glyph, Header, type Icon, LinkButton, Screen, ui } from '../ui';
 
-export function Saved({ navigation }: BottomTabScreenProps<Tabs, 'Saved'>) {
-  const { saved } = useEventHub();
-  const items = events.filter((event) => saved.includes(event.id));
+export function Saved({ navigation }: NativeStackScreenProps<Root, 'Saved'>) {
+  const { catalog, saved } = useEventHub();
+  const items = catalog.filter((event) => saved.includes(event.id));
   return (
-    <Screen tab>
-      <Header title="Đã lưu" />
+    <Screen>
+      <Header title="Đã lưu" back={navigation.goBack} />
       <Content style={{ gap: 10 }}>
         {items.length === 0 ? (
           <Empty icon="bookmark" title="Chưa lưu sự kiện" message="Chạm biểu tượng đánh dấu trên sự kiện để lưu lại."
-            action="Khám phá sự kiện" onPress={() => navigation.navigate('Explore')} />
-        ) : items.map((event) => <EventRow key={event.id} event={event} onPress={() => navigation.getParent()?.navigate('Event', { id: event.id })} />)}
+            action="Khám phá sự kiện" onPress={() => navigation.popTo('Main', { screen: 'Explore' })} />
+        ) : items.map((event) => <EventRow key={event.id} event={event} onPress={() => navigation.navigate('Event', { id: event.id })} />)}
       </Content>
     </Screen>
   );
@@ -45,7 +44,7 @@ export function Profile({ navigation }: BottomTabScreenProps<Tabs, 'Profile'>) {
         </View>
         <View style={s.menu}>
           <MenuItem icon="calendar" title="Vé của tôi" onPress={() => navigation.navigate('Tickets')} />
-          <MenuItem icon="bookmark" title="Sự kiện đã lưu" onPress={() => navigation.navigate('Saved')} />
+          <MenuItem icon="bookmark" title="Sự kiện đã lưu" onPress={() => root?.navigate('Saved')} />
           <MenuItem icon="bell" title="Thông báo" count={unread} onPress={() => root?.navigate('Notifications')} />
         </View>
         {profile
@@ -68,11 +67,11 @@ function MenuItem({ icon, title, count, onPress }: { icon: Icon; title: string; 
 }
 
 export function Notifications({ navigation }: NativeStackScreenProps<Root, 'Notifications'>) {
-  const { bookings, readIds, read, markAll, unread } = useEventHub();
+  const { bookings, catalog, readIds, read, markAll, unread } = useEventHub();
   const notices = [
     ...bookings.map((booking) => ({
       id: booking.id, heading: 'Đã xác nhận đặt vé',
-      text: events.find((event) => event.id === booking.eventId)?.name ?? 'Mở vé để xem chi tiết.',
+      text: catalog.find((event) => event.id === booking.eventId)?.name ?? 'Mở vé để xem chi tiết.',
       icon: 'check-circle' as const, when: new Date(booking.created).toLocaleDateString('vi-VN'),
       open: () => navigation.navigate('Ticket', { id: booking.id }),
     })),

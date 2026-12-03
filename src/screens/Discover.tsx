@@ -1,6 +1,8 @@
+import { useIsFocused } from '@react-navigation/native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
+import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,15 +13,17 @@ import { color } from '../theme';
 import { Button, CategoryPills, Content, Empty, EventRow, EventTile, Field, Glyph, Header, IconButton, LinkButton, Screen, ui } from '../ui';
 
 export function Explore({ navigation }: BottomTabScreenProps<Tabs, 'Explore'>) {
-  const { unread } = useEventHub();
+  const { catalog, unread } = useEventHub();
+  const focused = useIsFocused();
   const open = (id: string) => navigation.getParent()?.navigate('Event', { id });
   const search = (category?: Category, filter = false) => navigation.getParent()?.navigate('Search', { category, filter });
 
   return (
     <Screen tab style={s.exploreScreen}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.exploreScroll}>
+      {focused && <StatusBar style="light" />}
+      <ScrollView style={s.feed} showsVerticalScrollIndicator={false} contentContainerStyle={s.exploreScroll}>
         <View>
-          <LinearGradient colors={['#4843E0', '#5B58FA']} style={s.hero}>
+          <LinearGradient colors={['#4840E6', '#5049F2']} style={s.hero}>
             <View style={ui.between}>
               <IconButton name="menu" label="Mở hồ sơ" onPress={() => navigation.navigate('Profile')} light />
               <View style={s.location}>
@@ -33,10 +37,14 @@ export function Explore({ navigation }: BottomTabScreenProps<Tabs, 'Explore'>) {
                 <Glyph name="search" ink={color.paper} />
                 <Text style={s.searchText}>Tìm sự kiện...</Text>
               </Pressable>
-              <IconButton name="sliders" label="Tìm và lọc sự kiện" onPress={() => search(undefined, true)} light />
+              <Pressable accessibilityRole="button" accessibilityLabel="Tìm và lọc sự kiện" onPress={() => search(undefined, true)}
+                style={({ pressed }) => [s.filterButton, pressed && { opacity: 0.73 }]}>
+                <View style={s.filterGlyph}><Glyph name="sliders" size={13} ink={color.paper} /></View>
+                <Text style={s.filterText}>Bộ lọc</Text>
+              </Pressable>
             </View>
           </LinearGradient>
-          <View style={s.heroPills}><CategoryPills vivid onChange={search} /></View>
+          <View style={s.heroPills}><CategoryPills vivid showAll={false} onChange={search} /></View>
         </View>
 
         <View style={s.section}>
@@ -45,7 +53,7 @@ export function Explore({ navigation }: BottomTabScreenProps<Tabs, 'Explore'>) {
             <LinkButton title="Xem tất cả" onPress={() => search()} />
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.tiles}>
-            {events.slice(0, 4).map((event) => <EventTile key={event.id} event={event} onPress={() => open(event.id)} />)}
+            {catalog.slice(0, 5).map((event) => <EventTile key={event.id} event={event} onPress={() => open(event.id)} />)}
           </ScrollView>
         </View>
 
@@ -73,13 +81,14 @@ export function Explore({ navigation }: BottomTabScreenProps<Tabs, 'Explore'>) {
 }
 
 export function Search({ navigation, route }: NativeStackScreenProps<Root, 'Search'>) {
+  const { catalog } = useEventHub();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(route.params?.category);
   const [free, setFree] = useState(false);
   const [filterOpen, setFilterOpen] = useState(route.params?.filter ?? false);
   const [draft, setDraft] = useState(false);
   const wanted = normalizeSearch(query.trim());
-  const results = events.filter((event) =>
+  const results = catalog.filter((event) =>
     (!category || event.category === category) &&
     (!free || event.price === 0) &&
     normalizeSearch([event.name, event.category, event.venue, event.area].join(' ')).includes(wanted),
@@ -133,15 +142,19 @@ export function Search({ navigation, route }: NativeStackScreenProps<Root, 'Sear
 }
 
 const s = StyleSheet.create({
-  exploreScreen: { backgroundColor: '#F9F9FF' },
+  exploreScreen: { backgroundColor: '#4840E6' },
+  feed: { backgroundColor: '#FBFBFF' },
   exploreScroll: { gap: 14, paddingBottom: 22 },
-  hero: { borderBottomLeftRadius: 29, borderBottomRightRadius: 29, paddingHorizontal: 22, paddingTop: 13, paddingBottom: 27, gap: 14 },
+  hero: { borderBottomLeftRadius: 31, borderBottomRightRadius: 31, paddingHorizontal: 22, paddingTop: 17, paddingBottom: 34, gap: 15 },
   location: { alignItems: 'center', gap: 3 },
-  locationCaption: { color: '#E3E0FF', fontSize: 11 },
-  city: { color: color.paper, fontWeight: '800', fontSize: 15 },
-  heroSearch: { flex: 1, minHeight: 45, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, borderRadius: 13, backgroundColor: 'rgba(255,255,255,0.17)' },
-  searchText: { color: '#F7F5FF', fontSize: 14 },
-  heroPills: { marginTop: -17 },
+  locationCaption: { color: '#E3E0FF', fontSize: 12 },
+  city: { color: color.paper, fontWeight: '800', fontSize: 17 },
+  heroSearch: { flex: 1, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, borderRadius: 13, backgroundColor: 'rgba(255,255,255,0.17)' },
+  searchText: { color: '#F7F5FF', fontSize: 15 },
+  filterButton: { minHeight: 40, borderRadius: 19, paddingHorizontal: 10, gap: 6, flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.17)' },
+  filterGlyph: { height: 22, width: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.2)' },
+  filterText: { color: color.paper, fontSize: 12, fontWeight: '700' },
+  heroPills: { marginTop: -21 },
   section: { gap: 8 },
   gutter: { paddingHorizontal: 22 },
   tiles: { gap: 13, paddingVertical: 8, paddingHorizontal: 22 },

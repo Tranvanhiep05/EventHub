@@ -5,25 +5,22 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { MainTabBar } from './src/MainTabBar';
 import type { Root, Tabs } from './src/navigation';
 import { Notifications, Profile, Saved } from './src/screens/Account';
 import { Auth } from './src/screens/Auth';
 import { Checkout, Ticket, Tickets } from './src/screens/Booking';
+import { CreateEvent } from './src/screens/CreateEvent';
 import { Explore, Search } from './src/screens/Discover';
 import { EventScreen } from './src/screens/Event';
 import { MapScreen } from './src/screens/Map';
 import { Welcome } from './src/screens/Welcome';
 import { EventHubProvider, useEventHub } from './src/store';
 import { color } from './src/theme';
-import { Glyph, type Icon } from './src/ui';
 
 const Stack = createNativeStackNavigator<Root>();
 const Tab = createBottomTabNavigator<Tabs>();
-const icons: Record<keyof Tabs, Icon> = {
-  Explore: 'compass', Tickets: 'calendar', Map: 'map', Saved: 'bookmark', Profile: 'user',
-};
-
 const theme = {
   ...DefaultTheme,
   colors: {
@@ -37,22 +34,11 @@ const theme = {
 };
 
 function Main() {
-  const { bottom } = useSafeAreaInsets();
   return (
-    <Tab.Navigator screenOptions={({ route }) => ({
-      headerShown: false,
-      tabBarActiveTintColor: color.primary,
-      tabBarInactiveTintColor: color.faint,
-      tabBarStyle: [s.tabBar, { height: 62 + bottom, paddingBottom: 4 + bottom }],
-      tabBarLabelStyle: s.tabLabel,
-      tabBarIcon: ({ color: ink, focused }) => (
-        <View style={[s.tabIcon, focused && s.tabFocused]}><Glyph name={icons[route.name]} size={20} ink={ink} /></View>
-      ),
-    })}>
+    <Tab.Navigator screenOptions={{ headerShown: false }} tabBar={(props) => <MainTabBar {...props} />}>
       <Tab.Screen name="Explore" component={Explore} options={{ title: 'Khám phá' }} />
       <Tab.Screen name="Tickets" component={Tickets} options={{ title: 'Vé của tôi' }} />
       <Tab.Screen name="Map" component={MapScreen} options={{ title: 'Bản đồ' }} />
-      <Tab.Screen name="Saved" component={Saved} options={{ title: 'Đã lưu' }} />
       <Tab.Screen name="Profile" component={Profile} options={{ title: 'Hồ sơ' }} />
     </Tab.Navigator>
   );
@@ -75,6 +61,8 @@ function Routes() {
         <Stack.Screen name="Checkout" component={Checkout} />
         <Stack.Screen name="Ticket" component={Ticket} />
         <Stack.Screen name="Notifications" component={Notifications} />
+        <Stack.Screen name="Saved" component={Saved} />
+        <Stack.Screen name="CreateEvent" component={CreateEvent} />
       </Stack.Navigator>
     </NavigationContainer>
   );
@@ -100,8 +88,4 @@ const s = StyleSheet.create({
   shell: { flex: 1, width: '100%', maxWidth: Platform.OS === 'web' ? 480 : undefined, overflow: 'hidden', backgroundColor: color.paper },
   provider: { flex: 1 },
   load: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: color.paper },
-  tabBar: { borderTopColor: color.line, paddingTop: 2 },
-  tabLabel: { fontSize: 10, fontWeight: '700' },
-  tabIcon: { width: 43, height: 27, justifyContent: 'center', alignItems: 'center', borderRadius: 11 },
-  tabFocused: { backgroundColor: color.tint },
 });
