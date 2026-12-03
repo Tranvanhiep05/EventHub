@@ -43,7 +43,7 @@ function Main() {
       headerShown: false,
       tabBarActiveTintColor: color.primary,
       tabBarInactiveTintColor: color.faint,
-      tabBarStyle: [s.tabBar, { height: 58 + bottom, paddingBottom: 6 + bottom }],
+      tabBarStyle: [s.tabBar, { height: 62 + bottom, paddingBottom: 4 + bottom }],
       tabBarLabelStyle: s.tabLabel,
       tabBarIcon: ({ color: ink, focused }) => (
         <View style={[s.tabIcon, focused && s.tabFocused]}><Glyph name={icons[route.name]} size={20} ink={ink} /></View>
@@ -100,8 +100,8 @@ const s = StyleSheet.create({
   shell: { flex: 1, width: '100%', maxWidth: Platform.OS === 'web' ? 480 : undefined, overflow: 'hidden', backgroundColor: color.paper },
   provider: { flex: 1 },
   load: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: color.paper },
-  tabBar: { borderTopColor: color.line, paddingTop: 4 },
+  tabBar: { borderTopColor: color.line, paddingTop: 2 },
   tabLabel: { fontSize: 10, fontWeight: '700' },
-  tabIcon: { width: 43, height: 29, justifyContent: 'center', alignItems: 'center', borderRadius: 11 },
+  tabIcon: { width: 43, height: 27, justifyContent: 'center', alignItems: 'center', borderRadius: 11 },
   tabFocused: { backgroundColor: color.tint },
 });
