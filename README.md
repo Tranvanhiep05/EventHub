@@ -4,14 +4,30 @@ Bản demo React Native bằng Expo SDK 58 để khám phá sự kiện ở TP. 
 
 ## Chạy bằng Expo Go
 
-Cài Node.js LTS và phiên bản Expo Go tương thích SDK 58.
+Cài Git và Node.js LTS trên máy tính, rồi cài Expo Go tương thích SDK 58 trên điện thoại. Bản demo đã được kiểm tra với Node.js 24.
+
+Mở terminal ở thư mục bạn muốn lưu dự án và chạy:
 
 ```sh
+git clone https://github.com/nguyendinhphuongg/event-hub.git
+cd event-hub
 npm ci
 npx expo start --go
 ```
 
-Mở Expo Go và quét QR trên Android. Trên iOS, quét bằng Camera và đăng nhập Expo Go bằng cùng tài khoản Expo CLI (`npx expo login`). Dùng chung Wi-Fi, hoặc chạy `npx expo start --go --tunnel` nếu hai thiết bị ở khác mạng.
+- **Android** — mở Expo Go và quét mã QR trong terminal.
+- **iPhone** — chạy `npx expo login` trong thư mục dự án sau khi cài dependencies, đăng nhập cùng tài khoản trong Expo Go rồi dùng Camera để quét QR.
+- Giữ terminal mở và dùng cùng Wi-Fi. Nếu điện thoại không kết nối được, dừng Expo bằng `Ctrl+C`, đăng nhập Expo nếu được hỏi, rồi chạy `npx expo start --go --tunnel` và quét QR mới. [Hướng dẫn chạy trên điện thoại của Expo](https://docs.expo.dev/get-started/start-developing/)
+
+Mở app và chọn **Bỏ qua** để thử ngay với tư cách khách. Dữ liệu demo có sẵn trong repo và không cần file `.env`.
+
+Nếu đã clone trước đó, vào lại thư mục `event-hub` và chạy:
+
+```sh
+git pull
+npm ci
+npx expo start --go
+```
 
 Xem trên trình duyệt bằng `npm run web`. Bản đồ trong Expo Go dùng Google Maps trên Android và Apple Maps trên iOS. Bản web dùng Google Maps. Nút chỉ đường mở Google Maps với tọa độ minh họa. [Tài liệu Expo về bản đồ](https://docs.expo.dev/versions/v58.0.0/sdk/map-view/)
 
