@@ -13,7 +13,7 @@ npx expo start --go
 
 Mở Expo Go và quét QR trên Android. Trên iOS, quét bằng Camera và đăng nhập Expo Go bằng cùng tài khoản Expo CLI (`npx expo login`). Dùng chung Wi-Fi, hoặc chạy `npx expo start --go --tunnel` nếu hai thiết bị ở khác mạng.
 
-Xem trên trình duyệt bằng `npm run web`. Bản đồ trong Expo Go dùng Google Maps trên Android và Apple Maps trên iOS. Bản web dùng OpenStreetMap. Nút chỉ đường mở Google Maps với tọa độ minh họa. [Tài liệu Expo về bản đồ](https://docs.expo.dev/versions/v58.0.0/sdk/map-view/)
+Xem trên trình duyệt bằng `npm run web`. Bản đồ trong Expo Go dùng Google Maps trên Android và Apple Maps trên iOS. Bản web dùng Google Maps. Nút chỉ đường mở Google Maps với tọa độ minh họa. [Tài liệu Expo về bản đồ](https://docs.expo.dev/versions/v58.0.0/sdk/map-view/)
 
 ## 13 màn hình
 
@@ -51,3 +51,10 @@ npm run export:demo
 ## Tham khảo
 
 Bố cục dựa trên ảnh EventHub do người dùng cung cấp và luồng màn hình được tham khảo từ [Ngocdt3102/EventHubApp](https://github.com/Ngocdt3102/EventHubApp). Mã ứng dụng và bộ ảnh sự kiện được tạo riêng cho bản demo. Ảnh trong `assets/events/` được tạo bằng ImageGen theo sáu chủ đề gồm đêm nhạc ngoài trời ở Sài Gòn, jazz, làm gốm, chợ đêm, chạy ven sông và triển lãm ánh sáng.
+
+<details>
+<summary>Prompt dùng để tạo bộ ảnh</summary>
+
+Create one landscape contact sheet of six original editorial photographs, precisely equal rectangular image tiles in a 2-column by 3-row grid, with zero borders, zero gaps and no rounded corners. Each picture fills its own cell and is composed independently, no crossovers. This sheet will be cropped into six event covers for an independent Vietnam event discovery mobile app. Top left: a huge unbranded open-air indie music stage at night in Ho Chi Minh City, silhouettes of festival crowd hands, orange scarlet light halos and deep aubergine backdrop, atmospheric wide composition. Top right: intimate jazz club, young Vietnamese woman playing saxophone, rich blue and magenta stage lights, documentary photo. Middle left: Japanese-style ceramic pottery class in Saigon, overhead close shot of hands shaping clay beside tools on dusty pink table, warm sunlight. Middle right: outdoor evening Vietnamese street-food market with brightly lit stalls, hanging yellow lanterns and people browsing, mint green accent. Bottom left: morning group runners on riverside promenade in Ho Chi Minh City at sunrise, saturated orange and cool blue. Bottom right: interior of small contemporary digital art gallery with immersive violet and turquoise light installation and a few distant silhouettes. Realistic magazine photography with dramatic but believable lighting, crisp detail and coherent editorial color grading. Absolutely no signs with readable lettering, no text, no logos, no watermarks, no UI.
+
+</details>
