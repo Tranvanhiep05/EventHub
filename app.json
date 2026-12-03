@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "EventHub",
+    "slug": "event-hub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "eventhub",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.eventhub.demo"
+    },
+    "android": {
+      "package": "com.eventhub.demo",
+      "adaptiveIcon": {
+        "backgroundColor": "#5858f6",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    }
+  }
+}
