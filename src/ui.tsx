@@ -15,13 +15,11 @@ export function Glyph({ name, size = 20, ink = color.ink }: { name: Icon; size?:
   return <Feather name={name} size={size} color={ink} accessible={false} aria-hidden />;
 }
 
-export function Brand({ inverted = false }: { inverted?: boolean }) {
+export function Brand() {
   return (
     <View style={s.brand}>
-      <View style={[s.brandMark, inverted && { backgroundColor: color.paper }]}>
-        <Glyph name="zap" size={22} ink={inverted ? color.primary : color.paper} />
-      </View>
-      <Text style={[s.brandText, inverted && { color: color.paper }]}>Event<Text style={{ color: inverted ? '#C9FAF4' : '#4650E6' }}>Hub</Text></Text>
+      <Image source={require('../assets/eventhub-mark.png')} style={s.brandMark} accessible={false} />
+      <Text style={s.brandText}>Event<Text style={s.brandAccent}>Hub</Text></Text>
     </View>
   );
 }
@@ -210,8 +208,9 @@ const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.paper },
   content: { flexGrow: 1, gap: 16, paddingHorizontal: 22, paddingVertical: 17 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 9 },
-  brandMark: { width: 39, height: 39, borderRadius: 15, backgroundColor: color.primary, alignItems: 'center', justifyContent: 'center' },
+  brandMark: { width: 39, height: 39 },
   brandText: { color: color.ink, fontWeight: '800', fontSize: 27, letterSpacing: -1 },
+  brandAccent: { color: '#4650E6' },
   iconButton: { width: 44, height: 44, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: color.canvas, flexShrink: 0 },
   iconLight: { backgroundColor: 'rgba(255,255,255,0.18)' },
   iconActive: { backgroundColor: color.tint },

@@ -14,7 +14,7 @@
     "android": {
       "package": "com.eventhub.demo",
       "adaptiveIcon": {
-        "backgroundColor": "#5858f6",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
